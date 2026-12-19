@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A simple multiple countdown timer application.">
+  <title>Multiple Timers App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1>Multiple Timers App</h1>
+
+    <form class="timer-form" id="timerForm">
+      <label class="input-label" for="hours">Set Time</label>
+      <div class="time-inputs" aria-label="Set timer duration">
+        <input id="hours" type="number" min="0" max="99" placeholder="hh" aria-label="Hours">
+        <span>:</span>
+        <input id="minutes" type="number" min="0" max="59" placeholder="mm" aria-label="Minutes">
+        <span>:</span>
+        <input id="seconds" type="number" min="0" max="59" placeholder="ss" aria-label="Seconds">
+      </div>
+      <button class="start-button" type="submit">Start</button>
+    </form>
+
+    <button class="toggle-button" id="toggleTimers" type="button" aria-expanded="true">
+      Close Timers
+    </button>
+
+    <section class="timers-section" id="timersSection" aria-label="Active timers">
+      <div class="empty-message" id="emptyMessage">You have no timers currently!</div>
+      <div class="timer-list" id="timerList"></div>
+    </section>
+
+    <p class="status-message" id="statusMessage" role="status" aria-live="polite"></p>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

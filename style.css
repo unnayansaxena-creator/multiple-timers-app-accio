@@ -1,0 +1,257 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --page-bg: #171923;
+  --panel-bg: #202b46;
+  --timer-bg: #596b9d;
+  --timer-bg-done: #596b9d;
+  --yellow: #ffd43b;
+  --text: #f7f7fb;
+  --muted: #aeb7cc;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: #10131d;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.app {
+  width: min(100%, 620px);
+  min-height: 430px;
+  padding: 28px 24px 34px;
+  background: var(--page-bg);
+  border-radius: 12px;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+h1 {
+  margin: 0 0 25px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.timer-form {
+  width: min(100%, 420px);
+  margin: 0 auto 17px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: var(--timer-bg);
+  border-radius: 8px;
+}
+
+.input-label {
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.time-inputs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.time-inputs input {
+  width: 42px;
+  padding: 5px 2px;
+  border: 0;
+  outline: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: white;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.time-inputs input::placeholder {
+  color: #e0e4ef;
+  opacity: 1;
+}
+
+.time-inputs input::-webkit-inner-spin-button,
+.time-inputs input::-webkit-outer-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.time-inputs input[type="number"] {
+  appearance: textfield;
+}
+
+.time-inputs span {
+  font-weight: 700;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.start-button,
+.stop-button,
+.dismiss-button {
+  padding: 7px 17px;
+  border-radius: 20px;
+  background: var(--yellow);
+  color: #272313;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.start-button:hover,
+.stop-button:hover,
+.dismiss-button:hover {
+  background: #ffe477;
+}
+
+.toggle-button {
+  min-width: 125px;
+  margin-bottom: 17px;
+  padding: 7px 18px;
+  border-radius: 20px;
+  background: #535b70;
+  color: white;
+  font-size: 12px;
+}
+
+.timers-section {
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.empty-message {
+  margin-top: 8px;
+  color: #dce0eb;
+  font-size: 12px;
+}
+
+.timer-list {
+  display: grid;
+  gap: 10px;
+}
+
+.timer-card {
+  min-height: 54px;
+  padding: 9px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--timer-bg);
+  border-radius: 8px;
+}
+
+.timer-label {
+  color: #f2f3f8;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.time-remaining {
+  flex: 1;
+  text-align: center;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stop-button {
+  padding: 6px 13px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.timer-card.completed {
+  background: var(--timer-bg-done);
+}
+
+.timer-card.completed .time-remaining,
+.timer-card.completed .timer-label {
+  color: #fff;
+}
+
+.timer-alert {
+  min-height: 48px;
+  margin: 0 0 10px;
+  padding: 8px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-radius: 8px;
+  background: var(--yellow);
+  color: #292313;
+  font-weight: 700;
+}
+
+.timer-alert strong {
+  font-size: 15px;
+}
+
+.dismiss-button {
+  background: #30394e;
+  color: white;
+}
+
+.status-message {
+  min-height: 18px;
+  margin: 14px 0 0;
+  color: #ffcf70;
+  font-size: 12px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .app {
+    padding: 24px 14px;
+  }
+
+  .timer-form {
+    gap: 5px;
+    padding: 9px 7px;
+  }
+
+  .time-inputs {
+    gap: 0;
+  }
+
+  .time-inputs input {
+    width: 34px;
+    font-size: 15px;
+  }
+
+  .start-button {
+    padding: 7px 11px;
+  }
+
+  .timer-card {
+    padding: 8px;
+  }
+
+  .time-remaining {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+}
